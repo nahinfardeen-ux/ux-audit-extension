@@ -1,0 +1,275 @@
+{
+  "_comment": "Inject these as few-shot examples in your API call. Pass the input as a user message, then the output as an assistant message, BEFORE the actual page being audited. This calibrates Claude's output style and depth.",
+  "examples": [
+    {
+      "name": "ecommerce_product_page",
+      "description": "A product detail page on a clothing site — covers all 4 frameworks",
+      "input": {
+        "url": "https://example-store.com/products/leather-jacket",
+        "active_frameworks": ["heuristic", "wcag", "cognitive", "conversion"],
+        "page_context": "Product detail page for a clothing item",
+        "dom_snapshot": {
+          "headings": [
+            {"level": 1, "text": "Premium Leather Jacket - Black"},
+            {"level": 3, "text": "Description"},
+            {"level": 3, "text": "Reviews"}
+          ],
+          "primary_cta": {
+            "text": "ADD TO CART",
+            "selector": ".pdp-add-to-cart",
+            "computed_size": {"width": 180, "height": 38},
+            "contrast_ratio": "3.8:1",
+            "above_fold": true
+          },
+          "form_fields": [
+            {"label": null, "placeholder": "Size", "type": "select", "required": true, "selector": "#size-select"},
+            {"label": null, "placeholder": "Color", "type": "select", "required": true, "selector": "#color-select"}
+          ],
+          "images_without_alt": 3,
+          "total_images": 8,
+          "page_word_count": 240,
+          "trust_signals": {
+            "reviews_visible": false,
+            "ratings_visible": true,
+            "rating_value": "4.2",
+            "review_count_visible": false,
+            "shipping_info_above_fold": false
+          },
+          "viewport_observations": {
+            "primary_value_prop_above_fold": true,
+            "cta_above_fold": true,
+            "price_visible_above_fold": true
+          }
+        },
+        "screenshot_description": "Product image left, details right. CTA is mid-grey on white background, slightly small. No review excerpts visible above fold. Size and color dropdowns use placeholder text, not labels."
+      },
+      "output": {
+        "page_meta": {
+          "url": "https://example-store.com/products/leather-jacket",
+          "page_type": "product detail",
+          "primary_user_goal": "evaluate this jacket and add it to cart"
+        },
+        "findings": [
+          {
+            "id": "F001",
+            "framework": "wcag",
+            "principle": "WCAG 1.4.3 Contrast (Minimum)",
+            "severity": 3,
+            "title": "Add to Cart button fails contrast minimum",
+            "location": ".pdp-add-to-cart",
+            "evidence": "Primary CTA 'ADD TO CART' has measured contrast ratio of 3.8:1 against white background. WCAG AA requires 4.5:1 for normal text.",
+            "impact": "Users with low vision, in bright sunlight, or with older displays may miss the primary purchase action entirely. This is also the page's main conversion target.",
+            "recommendation": "Darken the button background to a contrast ratio of at least 4.5:1, or use the brand's accent color which typically meets contrast requirements. Verify with a contrast checker after the change.",
+            "effort": "low",
+            "confidence": "high"
+          },
+          {
+            "id": "F002",
+            "framework": "heuristic",
+            "principle": "H6: Recognition rather than recall",
+            "severity": 3,
+            "title": "Size and color selectors lack visible labels",
+            "location": "#size-select, #color-select",
+            "evidence": "Both dropdowns use only placeholder text ('Size', 'Color'). Once a value is selected, users cannot see what the field represents without re-checking.",
+            "impact": "Users who scroll back or revisit the form lose context. This also fails WCAG 3.3.2 (Labels or Instructions). Especially problematic for screen reader users and users with cognitive impairments.",
+            "recommendation": "Add visible <label> elements above each dropdown ('Size', 'Color'). Keep them visible after selection. Associate via for/id attributes for screen reader compatibility.",
+            "effort": "low",
+            "confidence": "high"
+          },
+          {
+            "id": "F003",
+            "framework": "conversion",
+            "principle": "Social Proof (Cialdini)",
+            "severity": 3,
+            "title": "No review excerpts visible above the fold",
+            "location": "global — above-fold region",
+            "evidence": "Star rating (4.2) is shown but review count and review excerpts are not visible without scrolling. No 'X bought today' or recent activity signals.",
+            "impact": "Social proof is one of the strongest conversion drivers on product pages. Hiding it forces users to scroll past the buying decision moment, increasing drop-off.",
+            "recommendation": "Show review count next to the star rating ('4.2 ★ — 1,247 reviews') above the fold. Consider a single hero review excerpt with reviewer name. Place near the price or CTA.",
+            "effort": "medium",
+            "confidence": "high"
+          },
+          {
+            "id": "F004",
+            "framework": "wcag",
+            "principle": "WCAG 1.1.1 Non-text Content",
+            "severity": 3,
+            "title": "Three product images lack alt text",
+            "location": "global — product gallery",
+            "evidence": "DOM snapshot reports 3 of 8 product images have no alt attribute or empty alt without decorative intent.",
+            "impact": "Screen reader users cannot perceive product appearance, which is critical on a clothing PDP. SEO is also degraded.",
+            "recommendation": "Add descriptive alt text for each product image (e.g., 'Black leather jacket front view, zipped', 'Detail shot of cuff stitching'). Use empty alt='' only for purely decorative images.",
+            "effort": "low",
+            "confidence": "high"
+          },
+          {
+            "id": "F005",
+            "framework": "conversion",
+            "principle": "Friction analysis",
+            "severity": 2,
+            "title": "Shipping cost not visible above the fold",
+            "location": "global — above-fold region",
+            "evidence": "No shipping information shown near the price or CTA. Users must assume cost or proceed to checkout to discover it.",
+            "impact": "Late-revealed shipping costs are a top cause of cart abandonment. Showing 'Free shipping over $X' or estimated cost early reduces friction.",
+            "recommendation": "Add a single line near the price: 'Free shipping over $75' or 'Ships in 2-3 days, $8 standard shipping'. Even unfavorable shipping info shown early outperforms surprises at checkout.",
+            "effort": "low",
+            "confidence": "medium"
+          },
+          {
+            "id": "F006",
+            "framework": "heuristic",
+            "principle": "H4: Consistency and standards",
+            "severity": 1,
+            "title": "CTA uses ALL CAPS while other buttons do not",
+            "location": ".pdp-add-to-cart",
+            "evidence": "'ADD TO CART' is the only all-caps button observed; secondary actions use Title Case.",
+            "impact": "Inconsistent text casing creates minor visual noise. All-caps also reduces readability slightly compared to sentence case.",
+            "recommendation": "Use 'Add to Cart' in Title Case to match the rest of the interface. If emphasis is needed, achieve it with weight, size, and color rather than capitalization.",
+            "effort": "low",
+            "confidence": "medium"
+          }
+        ],
+        "summary": {
+          "total_findings": 6,
+          "by_severity": {"1": 1, "2": 1, "3": 4, "4": 0},
+          "by_framework": {"heuristic": 2, "wcag": 2, "cognitive": 0, "conversion": 2},
+          "key_themes": [
+            "Above-the-fold conversion signals are weak (missing social proof, hidden shipping)",
+            "Form usability and accessibility need basic fixes (labels, alt text, contrast)",
+            "Brand-level inconsistencies in button styling"
+          ],
+          "top_priority_fixes": ["F001", "F002", "F003", "F004"],
+          "executive_summary": "This product page has solid bones but loses conversion strength in the above-the-fold region: the primary 'Add to Cart' button fails accessibility contrast standards, social proof is hidden until users scroll, and shipping cost is not visible. Form labels and image alt text are missing in places, creating accessibility risk. None of the issues are catastrophic, but fixing the four severity-3 findings should measurably improve both conversion and accessibility compliance."
+        }
+      }
+    },
+    {
+      "name": "saas_dashboard",
+      "description": "A SaaS dashboard — focuses on cognitive load and heuristics",
+      "input": {
+        "url": "https://app.example-saas.com/dashboard",
+        "active_frameworks": ["heuristic", "cognitive", "wcag"],
+        "page_context": "Authenticated dashboard for a project management SaaS",
+        "dom_snapshot": {
+          "headings": [
+            {"level": 1, "text": "Dashboard"},
+            {"level": 4, "text": "Recent Activity"},
+            {"level": 2, "text": "Your Projects"}
+          ],
+          "primary_navigation": {
+            "top_level_items": 14,
+            "items": ["Home", "Projects", "Tasks", "Calendar", "Reports", "Team", "Files", "Time Tracking", "Invoices", "Goals", "Forms", "Automations", "Integrations", "Settings"]
+          },
+          "kpi_cards_visible": 9,
+          "filter_controls": {
+            "count": 7,
+            "grouped": false
+          },
+          "color_only_status": true,
+          "focus_visible_observed": false,
+          "page_word_count": 380
+        },
+        "screenshot_description": "Dashboard with 9 KPI cards in a 3x3 grid, all roughly equal visual weight. Side nav has 14 items, all visible, no grouping. Status of projects shown only by colored dots (red/yellow/green) with no text or icons. Tab focus tested — no visible focus ring on buttons or inputs."
+      },
+      "output": {
+        "page_meta": {
+          "url": "https://app.example-saas.com/dashboard",
+          "page_type": "authenticated dashboard",
+          "primary_user_goal": "see status of my work and quickly jump to what needs attention"
+        },
+        "findings": [
+          {
+            "id": "F001",
+            "framework": "wcag",
+            "principle": "WCAG 2.4.7 Focus Visible",
+            "severity": 3,
+            "title": "No visible keyboard focus indicator",
+            "location": "global",
+            "evidence": "Tab navigation produces no visible focus ring on buttons, links, or form inputs. Default browser outline appears to be removed without replacement.",
+            "impact": "Keyboard-only users (motor impairments, power users) cannot tell where they are on the page. This is a WCAG AA failure and a serious accessibility blocker.",
+            "recommendation": "Restore visible focus styling for all interactive elements. Use a 2px solid outline in a color with 3:1 contrast against adjacent backgrounds. Do not rely on color alone — use outline, not just background color change.",
+            "effort": "low",
+            "confidence": "high"
+          },
+          {
+            "id": "F002",
+            "framework": "wcag",
+            "principle": "WCAG 1.4.1 Use of Color",
+            "severity": 3,
+            "title": "Project status communicated by color alone",
+            "location": "global — project status indicators",
+            "evidence": "Project status uses only colored dots (red/yellow/green) with no text label, icon, or pattern.",
+            "impact": "Colorblind users (8% of men, 0.5% of women) cannot distinguish red from green. Users in greyscale viewing contexts (some printers, e-ink) lose all status information.",
+            "recommendation": "Add a text label next to each status dot ('At risk', 'On track', 'Complete') or use shape variation (filled circle, half-circle, ring). Color should reinforce, not be the sole signal.",
+            "effort": "low",
+            "confidence": "high"
+          },
+          {
+            "id": "F003",
+            "framework": "cognitive",
+            "principle": "Hick's Law",
+            "severity": 3,
+            "title": "Side navigation has 14 ungrouped top-level items",
+            "location": "primary_navigation",
+            "evidence": "Side nav contains 14 flat items with no grouping or hierarchy: Home, Projects, Tasks, Calendar, Reports, Team, Files, Time Tracking, Invoices, Goals, Forms, Automations, Integrations, Settings.",
+            "impact": "Hick's Law predicts decision time grows with options. 14 flat items doubles the scan time vs 2-3 grouped sections. New users will struggle to find features; experienced users waste time scanning.",
+            "recommendation": "Group nav items into 3-4 sections: 'Work' (Home, Projects, Tasks, Calendar, Goals), 'Insights' (Reports, Time Tracking), 'Operations' (Team, Files, Invoices, Forms), 'Configuration' (Automations, Integrations, Settings). Use section headers or dividers.",
+            "effort": "medium",
+            "confidence": "high"
+          },
+          {
+            "id": "F004",
+            "framework": "cognitive",
+            "principle": "Miller's 7±2",
+            "severity": 2,
+            "title": "Nine KPI cards displayed with equal visual weight",
+            "location": "global — KPI grid",
+            "evidence": "Dashboard shows 9 KPI cards in a 3x3 grid, all sized and styled identically. No visual hierarchy indicating which metrics matter most.",
+            "impact": "Working memory cannot hold 9 items simultaneously. Users will fixate on the first 2-3 and miss the rest, or feel overwhelmed and ignore the section.",
+            "recommendation": "Establish hierarchy: 2-3 'hero' KPIs at larger size for the metrics that drive daily decisions, 4-6 secondary metrics smaller below. Consider hiding or moving the least-used KPIs to a 'Detailed Metrics' expandable section.",
+            "effort": "medium",
+            "confidence": "high"
+          },
+          {
+            "id": "F005",
+            "framework": "heuristic",
+            "principle": "H8: Aesthetic and minimalist design",
+            "severity": 2,
+            "title": "Filter controls cluttered without grouping",
+            "location": "global — filter bar",
+            "evidence": "7 filter controls displayed in a single row with no logical grouping or progressive disclosure.",
+            "impact": "Visual clutter increases extraneous cognitive load. Users cannot tell which filters are most useful for their current task.",
+            "recommendation": "Show 2-3 most-used filters inline; collapse the rest into a 'More filters' dropdown. Group related filters (e.g., 'Date range' contains start/end pickers).",
+            "effort": "medium",
+            "confidence": "medium"
+          },
+          {
+            "id": "F006",
+            "framework": "heuristic",
+            "principle": "H1: Visibility of system status",
+            "severity": 1,
+            "title": "Recent Activity heading uses h4 in a section without h2 or h3",
+            "location": "Recent Activity section",
+            "evidence": "Heading hierarchy skips levels: h1 (Dashboard), then h4 (Recent Activity), then h2 (Your Projects). Order also breaks visual scanning expectations.",
+            "impact": "Minor visual hierarchy issue. Also creates accessibility issue under WCAG 1.3.1 — screen reader navigation by heading structure becomes confusing.",
+            "recommendation": "Use semantic heading order: h1 for page title, h2 for major sections (Recent Activity, Your Projects). Reserve h3+ for nested content. Style for visual size separately from semantic level.",
+            "effort": "low",
+            "confidence": "high"
+          }
+        ],
+        "summary": {
+          "total_findings": 6,
+          "by_severity": {"1": 1, "2": 2, "3": 3, "4": 0},
+          "by_framework": {"heuristic": 2, "wcag": 2, "cognitive": 2, "conversion": 0},
+          "key_themes": [
+            "High extraneous cognitive load — too many ungrouped controls and KPIs competing for attention",
+            "Accessibility basics missing (focus visibility, color-only status)",
+            "Visual hierarchy weak — equal weight given to items of unequal importance"
+          ],
+          "top_priority_fixes": ["F001", "F002", "F003"],
+          "executive_summary": "This dashboard's biggest issue is cognitive overload: 14 ungrouped nav items, 9 equal-weight KPI cards, and 7 inline filters all compete for the user's attention without hierarchy. Layered on top are two serious accessibility failures — missing focus indicators and color-only status communication — both of which are quick fixes. Addressing the cognitive load issues will require moderate effort but will significantly improve daily usability for power users."
+        }
+      }
+    }
+  ]
+}

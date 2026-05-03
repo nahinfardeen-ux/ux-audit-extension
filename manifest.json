@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Audit Lens",
+  "version": "0.1.1",
+  "description": "Floating UX audit toolbar powered by Claude.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs", "downloads"],
+  "host_permissions": ["<all_urls>", "https://api.anthropic.com/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Audit Lens",
+    "default_icon": {
+      "16": "src/app-icon.png",
+      "48": "src/app-icon.png",
+      "128": "src/app-icon.png"
+    }
+  },
+  "icons": {
+    "16": "src/app-icon.png",
+    "48": "src/app-icon.png",
+    "128": "src/app-icon.png"
+  },
+  "options_page": "src/settings/settings.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/toolbar.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.anthropic.com;"
+  }
+}

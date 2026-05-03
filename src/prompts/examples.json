@@ -1,0 +1,146 @@
+{
+  "examples": [
+    {
+      "input": {
+        "url": "https://example-store.com/products/leather-jacket",
+        "audit_scope": "Use the complete UX audit methodology.",
+        "page_context": "Product detail page for a clothing item",
+        "dom_snapshot": {
+          "headings": [
+            { "level": 1, "text": "Premium Leather Jacket - Black", "selector": "hero heading" },
+            { "level": 3, "text": "Description", "selector": "details section" },
+            { "level": 3, "text": "Reviews", "selector": "reviews section" }
+          ],
+          "primary_cta": {
+            "text": "ADD TO CART",
+            "selector": "main product action",
+            "computed_size": { "width": 180, "height": 38 },
+            "contrast_ratio": "3.8:1",
+            "above_fold": true
+          },
+          "form_fields": [
+            { "label": null, "placeholder": "Size", "type": "select", "required": true, "selector": "size selector" },
+            { "label": null, "placeholder": "Color", "type": "select", "required": true, "selector": "color selector" }
+          ],
+          "trust_signals": {
+            "reviews_visible": false,
+            "testimonials_visible": false
+          }
+        }
+      },
+      "output": {
+        "page_meta": {
+          "url": "https://example-store.com/products/leather-jacket",
+          "page_type": "product detail page",
+          "primary_user_goal": "decide whether to buy the jacket and add it to cart"
+        },
+        "findings": [
+          {
+            "id": "F001",
+            "framework": "perceptual_accessibility",
+            "principle": "Readable and visible primary action",
+            "severity": 3,
+            "section_name": "Product hero section",
+            "title": "Main purchase button does not stand out enough",
+            "location": "Main product action",
+            "evidence": "The main 'ADD TO CART' button appears with low contrast against the page background, making the most important action less noticeable.",
+            "impact": "Some shoppers may miss or hesitate around the purchase action, especially users with low vision or anyone browsing in bright light.",
+            "recommendation": "Use a stronger button color with clearer contrast and make the button visually dominant near the product price.",
+            "effort": "low",
+            "confidence": "high"
+          },
+          {
+            "id": "F002",
+            "framework": "heuristic",
+            "principle": "Recognition rather than recall",
+            "severity": 3,
+            "section_name": "Product options section",
+            "title": "Size and color choices lose context after selection",
+            "location": "Size and color selectors",
+            "evidence": "The size and color fields rely on placeholder text instead of persistent visible labels.",
+            "impact": "After choosing an option, shoppers may need to re-check what each field means, which adds friction before purchase.",
+            "recommendation": "Keep visible labels above each selector, such as 'Size' and 'Color', even after a value is selected.",
+            "effort": "low",
+            "confidence": "high"
+          }
+        ],
+        "summary": {
+          "total_findings": 2,
+          "by_severity": { "1": 0, "2": 0, "3": 2, "4": 0 },
+          "by_framework": { "heuristic": 1, "perceptual_accessibility": 1, "cognitive": 0, "conversion": 0 },
+          "key_themes": ["The buying action needs stronger visual priority", "Product choices should be easier to understand"],
+          "top_priority_fixes": ["F001", "F002"],
+          "executive_summary": "The page has the right basic product information, but the buying experience is weaker than it should be. The main purchase button needs more visual strength, and the product option fields should stay clear after a shopper makes a choice. Fixing these issues can reduce hesitation and help more visitors complete the purchase."
+        }
+      }
+    },
+    {
+      "input": {
+        "url": "https://example-saas.com",
+        "audit_scope": "Use the complete UX audit methodology.",
+        "page_context": "SaaS landing page",
+        "dom_snapshot": {
+          "headings": [
+            { "level": 1, "text": "Grow faster with automated workflows", "selector": "hero heading" },
+            { "level": 2, "text": "Features", "selector": "features section" },
+            { "level": 2, "text": "Start today", "selector": "final call to action" }
+          ],
+          "buttons": [
+            { "text": "Start Free Trial", "selector": "hero primary button", "size": { "width": 140, "height": 40 }, "visible": true },
+            { "text": "Book a Demo", "selector": "hero secondary button", "size": { "width": 140, "height": 40 }, "visible": true },
+            { "text": "Watch Video", "selector": "hero tertiary action", "size": { "width": 120, "height": 38 }, "visible": true }
+          ],
+          "trust_signals": {
+            "reviews_visible": false,
+            "testimonials_visible": false
+          }
+        }
+      },
+      "output": {
+        "page_meta": {
+          "url": "https://example-saas.com",
+          "page_type": "marketing landing page",
+          "primary_user_goal": "understand the product and decide whether to start or request a demo"
+        },
+        "findings": [
+          {
+            "id": "F001",
+            "framework": "cognitive",
+            "principle": "Reduce competing choices",
+            "severity": 3,
+            "section_name": "Hero section",
+            "title": "Three main actions compete for attention",
+            "location": "Hero action area",
+            "evidence": "The hero area presents 'Start Free Trial', 'Book a Demo', and 'Watch Video' with similar visual weight.",
+            "impact": "When several actions look equally important, visitors may pause instead of taking the next step.",
+            "recommendation": "Make 'Start Free Trial' the clear primary action, demote 'Book a Demo' to a secondary style, and move 'Watch Video' below as a supporting link.",
+            "effort": "low",
+            "confidence": "high"
+          },
+          {
+            "id": "F002",
+            "framework": "conversion",
+            "principle": "Trust before action",
+            "severity": 3,
+            "section_name": "Hero section",
+            "title": "Trust proof is missing near the first decision point",
+            "location": "Above-the-fold hero area",
+            "evidence": "No testimonials, review counts, customer logos, or credibility statements are visible near the main call to action.",
+            "impact": "New visitors may not feel enough confidence to start a trial or book a demo.",
+            "recommendation": "Add one strong trust signal near the hero action area, such as customer logos, a short testimonial, or a usage metric.",
+            "effort": "medium",
+            "confidence": "high"
+          }
+        ],
+        "summary": {
+          "total_findings": 2,
+          "by_severity": { "1": 0, "2": 0, "3": 2, "4": 0 },
+          "by_framework": { "heuristic": 0, "perceptual_accessibility": 0, "cognitive": 1, "conversion": 1 },
+          "key_themes": ["The hero section asks visitors to choose too much at once", "The page needs stronger trust before asking for action"],
+          "top_priority_fixes": ["F001", "F002"],
+          "executive_summary": "The landing page communicates a clear product promise, but the first screen creates avoidable hesitation. The hero area should guide visitors toward one primary action and support that action with proof that the product is trustworthy. These improvements can make the page easier to understand and more persuasive."
+        }
+      }
+    }
+  ]
+}

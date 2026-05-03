@@ -1,0 +1,262 @@
+:host {
+  all: initial;
+}
+
+.audit-lens-root {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  padding: 10px;
+  backdrop-filter: blur(12px);
+  color: #111827;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  width: min(520px, calc(100vw - 32px));
+}
+
+.toolbar-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.brand {
+  cursor: grab;
+  user-select: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  min-width: 108px;
+}
+
+.brand-title {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  color: #6b7280;
+  font-size: 9px;
+  line-height: 1.1;
+}
+
+.icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: #111827;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 200ms ease-out;
+}
+
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status-pill {
+  border-radius: 10px;
+  font-size: 11px;
+  padding: 8px 10px;
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pill:empty {
+  display: none;
+}
+
+.status-pill.idle {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.status-pill.working {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-pill.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pill.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.icon-btn:hover {
+  background: #f3f4f6;
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.options-panel {
+  position: static;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: inset 0 1px 0 rgba(17, 24, 39, 0.04);
+  border-radius: 18px;
+  padding: 14px;
+  display: block;
+  z-index: 2;
+}
+
+.panel-hidden {
+  display: none;
+}
+
+.modal-title {
+  color: #111827;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.modal-subtitle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.field-label {
+  font-size: 11px;
+  color: #4b5563;
+}
+
+.field select,
+.field input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 12px;
+}
+
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 96px;
+  max-height: 220px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  font-family: inherit;
+}
+
+.field textarea::placeholder {
+  color: #9ca3af;
+}
+
+.run-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: white;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: #f9fafb;
+}
+
+.settings-message {
+  min-height: 18px;
+  margin-top: 8px;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.settings-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.settings-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #f9fafb;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.settings-card .field {
+  margin-bottom: 8px;
+}
+
+.settings-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.helper-text {
+  margin: 8px 0 0;
+  font-size: 10px;
+  color: #6b7280;
+}
+
